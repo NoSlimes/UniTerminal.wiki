@@ -18,6 +18,42 @@ public static void GiveCommand(Action<string> reply,
 
 Providers return candidates; UniTerminal filters and sorts them. `AutoCompleteContext` carries `Prefix`, `ArgIndex` (as typed — response callback skipped), `ParamName`, `TypedArgs`.
 
+## Examples
+
+**Fixed list** — works on any parameter type, even `int`:
+
+```csharp
+[ConsoleCommand("coins", Description = "Grants coins.")]
+public static void CoinsCommand(Action<string, bool> response,
+    [SuggestValues("50", "250", "1000", "5000")] int amount = 250)
+```
+
+**Same-class provider** — static method returning candidates:
+
+```csharp
+[ConsoleCommand("spawn", Description = "Spawns an entity.")]
+public static void SpawnCommand(string entityName) { ... }
+
+private static IEnumerable<string> GetEntityNames()
+{
+    return new[] { "Slime", "Goblin", "Dragon" };
+}
+// attach with: [Suggest(nameof(GetEntityNames))] string entityName
+```
+
+**Shared provider** — one source reused across commands:
+
+```csharp
+public static void GiveCommand(Action<string> reply,
+    [Suggest(typeof(Players), nameof(Players.Suggest))] string target)
+{ ... }
+
+static class Players
+{
+    public static IEnumerable<string> Suggest(AutoCompleteContext ctx) => AllPlayers;
+}
+```
+
 ## Code-registered providers (lambdas)
 
 Attributes can't hold lambdas — register at startup instead:
