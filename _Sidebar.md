@@ -3,6 +3,7 @@
 - [[Home]]
 - [[Commands]]
 - [[Autocomplete]]
+- [[API]]
 - [[LogFiltering]]
 - [[Mods]]
 - [[Configuration]]
