@@ -5,7 +5,7 @@ Tab completes command names, then argument values. `bool` and `enum` parameters 
 ## Per-parameter attributes (preferred)
 
 ```csharp
-public static void GiveCommand(Action<string> reply,
+public static void GiveCommand(CommandResponseDelegate reply,
     [Suggest(typeof(Players), nameof(Players.Suggest))] string target,
     [SuggestValues("Sword", "Shield")] string item)
 ```
@@ -24,7 +24,7 @@ Providers return candidates; UniTerminal filters and sorts them. `AutoCompleteCo
 
 ```csharp
 [ConsoleCommand("coins", Description = "Grants coins.")]
-public static void CoinsCommand(Action<string, bool> response,
+public static void CoinsCommand(CommandResponseDelegate response,
     [SuggestValues("50", "250", "1000", "5000")] int amount = 250)
 ```
 
@@ -44,7 +44,7 @@ private static IEnumerable<string> GetEntityNames()
 **Shared provider** — one source reused across commands:
 
 ```csharp
-public static void GiveCommand(Action<string> reply,
+public static void GiveCommand(CommandResponseDelegate reply,
     [Suggest(typeof(Players), nameof(Players.Suggest))] string target)
 { ... }
 

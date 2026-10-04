@@ -29,7 +29,7 @@ using NoSlimes.Util.UniTerminal;
 public static class MyCheats
 {
     [ConsoleCommand("heal", Description = "Heals the player.")]
-    public static void HealCommand(Action<string, bool> response, int amount)
+    public static void HealCommand(CommandResponseDelegate response, int amount)
     {
         Player.Instance.Heal(amount);
         response($"Healed for {amount} HP.", true);

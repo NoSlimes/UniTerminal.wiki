@@ -45,7 +45,7 @@ UniTerminal.Log("Hello console.");
 
 ```csharp
 [ConsoleCommand("wave", Description = "Reports the current wave number.")]
-public static void WaveCommand(Action<string, bool> response)
+public static void WaveCommand(CommandResponseDelegate response)
 {
     var waves = Object.FindFirstObjectByType<WaveManager>();
     response(waves != null ? $"Wave {waves.WaveNumber}." : "No WaveManager in scene.", waves != null);
@@ -59,7 +59,7 @@ Grouped command with an alias and a `params` array:
 ```csharp
 [ConsoleCommand("give", Description = "Gives items.", Group = "inventory")]
 [CommandAlias("g")]
-public static void GiveCommand(Action<string> reply, params string[] items)
+public static void GiveCommand(CommandResponseDelegate reply, params string[] items)
 {
     foreach (string item in items)
         Inventory.Add(item);
@@ -73,7 +73,7 @@ Instance command — resolves a scene object instead of a static:
 public class Shovel : MonoBehaviour
 {
     [ConsoleCommand("beds", Description = "Reports garden bed usage.")]
-    public void BedsCommand(Action<string, bool> response)
+    public void BedsCommand(CommandResponseDelegate response)
     {
         response($"Beds: {BedCount} / {maxBeds}.", true);
     }
