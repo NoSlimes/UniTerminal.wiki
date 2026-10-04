@@ -61,6 +61,13 @@ Attributes can't hold function references, so anything else — lambdas closing 
 ```csharp
 UniTerminal.RegisterSuggestions<FoodId>(ctx => FoodDb.AllNames); // every FoodId param
 UniTerminal.RegisterSuggestions("give", "item", ctx => ItemDb.FindMatches(ctx.Prefix)); // one param
+```
+
+Resolution order: attributes → registered providers → `bool`/`enum` built-ins.
+
+### More examples
+
+```csharp
 UniTerminal.RegisterSuggestions<EnemyPoolId>(SuggestPools); // method group
 UniTerminal.RegisterSuggestions("spawn", "count", _ => new[] { "1", "3", "5", "10" }); // fixed set without an attribute
 
@@ -73,8 +80,6 @@ The context carries everything a provider might need — filter by typed prefix,
 UniTerminal.RegisterSuggestions("craft", "recipe", ctx =>
     RecipeDb.ForLevel(Player.level).Where(r => r.StartsWith(ctx.Prefix)));
 ```
-
-Resolution order: attributes → registered providers → `bool`/`enum` built-ins.
 
 ## Legacy (obsolete)
 
