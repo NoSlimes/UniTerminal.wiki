@@ -10,6 +10,16 @@ Every line keeps its severity: Unity logs keep their real type, command output m
 UniTerminal.SetLogFilter(showLogs: false, showWarnings: true, showErrors: true);
 ```
 
+### More examples
+
+Errors-only view for release playtesting, restored afterwards:
+
+```csharp
+UniTerminal.SetLogFilter(showLogs: false, showWarnings: false, showErrors: true);
+// ... reproduce the bug ...
+UniTerminal.SetLogFilter(showLogs: true, showWarnings: true, showErrors: true);
+```
+
 ## Toggle buttons
 
 Assign three `Toggle`s (plus optional count `TMP_Text` labels) in the inspector's *Log Filter Bar* section. Toggling flips that severity live; counts show per-bucket totals capped at `999+`.

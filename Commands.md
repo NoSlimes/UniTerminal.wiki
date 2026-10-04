@@ -40,3 +40,42 @@ UniTerminal.Log("Hello console.");
 ## Built-ins
 
 `help [command]`, `clear`, `toggleUnityLogs`, plus optional packs (time scale, graphics, physics, prefs, system info) toggled in `Tools → UniTerminal → UniTerminal Window`.
+
+## Examples
+
+```csharp
+[ConsoleCommand("wave", Description = "Reports the current wave number.")]
+public static void WaveCommand(Action<string, bool> response)
+{
+    var waves = Object.FindFirstObjectByType<WaveManager>();
+    response(waves != null ? $"Wave {waves.WaveNumber}." : "No WaveManager in scene.", waves != null);
+}
+```
+
+### More examples
+
+Grouped command with an alias and a `params` array:
+
+```csharp
+[ConsoleCommand("give", Description = "Gives items.", Group = "inventory")]
+[CommandAlias("g")]
+public static void GiveCommand(Action<string> reply, params string[] items)
+{
+    foreach (string item in items)
+        Inventory.Add(item);
+    reply($"Gave {items.Length} item(s).");
+}
+```
+
+Instance command — resolves a scene object instead of a static:
+
+```csharp
+public class Shovel : MonoBehaviour
+{
+    [ConsoleCommand("beds", Description = "Reports garden bed usage.")]
+    public void BedsCommand(Action<string, bool> response)
+    {
+        response($"Beds: {BedCount} / {maxBeds}.", true);
+    }
+}
+```
