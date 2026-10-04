@@ -1,0 +1,34 @@
+# Autocomplete
+
+Tab completes command names, then argument values. `bool` and `enum` parameters complete with zero setup.
+
+## Per-parameter attributes (preferred)
+
+```csharp
+public static void GiveCommand(Action<string> reply,
+    [Suggest(typeof(Players), nameof(Players.Suggest))] string target,
+    [SuggestValues("Sword", "Shield")] string item)
+```
+
+| Attribute | Use |
+|---|---|
+| `[SuggestValues("a", "b")]` | Fixed list, any parameter type. |
+| `[Suggest(nameof(MyMethod))]` | Same-class static method: `()` or `(AutoCompleteContext)`. |
+| `[Suggest(typeof(Shared), nameof(Shared.Method))]` | Shared across classes. |
+
+Providers return candidates; UniTerminal filters and sorts them. `AutoCompleteContext` carries `Prefix`, `ArgIndex` (as typed — response callback skipped), `ParamName`, `TypedArgs`.
+
+## Code-registered providers (lambdas)
+
+Attributes can't hold lambdas — register at startup instead:
+
+```csharp
+UniTerminal.RegisterSuggestions<FoodId>(ctx => FoodDb.AllNames); // every FoodId param
+UniTerminal.RegisterSuggestions("give", "item", ctx => ItemDb.FindMatches(ctx.Prefix)); // one param
+```
+
+Resolution order: attributes → registered providers → `bool`/`enum` built-ins.
+
+## Legacy (obsolete)
+
+`AutoCompleteProvider = nameof(Method)` on `[ConsoleCommand]` still works (one provider per command, you filter `string` variants yourself), but migrate to per-parameter attributes when you touch those commands.
