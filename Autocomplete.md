@@ -32,13 +32,13 @@ public static void CoinsCommand(Action<string, bool> response,
 
 ```csharp
 [ConsoleCommand("spawn", Description = "Spawns an entity.")]
-public static void SpawnCommand(string entityName) { ... }
+public static void SpawnCommand([Suggest(nameof(GetEntityNames))] string entityName)
+{ ... }
 
 private static IEnumerable<string> GetEntityNames()
 {
     return new[] { "Slime", "Goblin", "Dragon" };
 }
-// attach with: [Suggest(nameof(GetEntityNames))] string entityName
 ```
 
 **Shared provider** — one source reused across commands:
