@@ -54,9 +54,9 @@ static class Players
 }
 ```
 
-## Code-registered providers (lambdas)
+## Code-registered providers
 
-Attributes can't hold lambdas — register at startup instead:
+Attributes can't hold function references, so anything else — lambdas closing over live game data, method groups, existing static methods — is registered at startup instead:
 
 ```csharp
 UniTerminal.RegisterSuggestions<FoodId>(ctx => FoodDb.AllNames); // every FoodId param
